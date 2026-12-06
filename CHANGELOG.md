@@ -1,5 +1,10 @@
 # Change log
 
+## v1.0 Preview · Incremental persistence patch
+
+- 2026-12-07：实际产品规划发现，已有渐进规划和按需建立文档的规则没有明确已确认内容的及时持久化时机，可能使 Evolutionary 的跨阶段需求只停留在 Decisions 或 Current，延迟建立或更新 Requirements。
+- 修订 `assets/baseline/workflow.md`，区分 Progressive Elaboration 与 Incremental Persistence，明确首次确认、后续增量、授权边界、未确认内容和权威来源同步；修订 `references/planning.md`，补充 Evolutionary Requirements、Phase、Iteration Spec 及 Decisions 的具体持久化行为。`assets/templates/requirements.md` 保持不变，其现有内容边界已足够。历史验收与冻结记录、已有项目规则和授权机制不变，不自动迁移。
+
 ## v1.0 Preview · Iteration 03 naming update — DevFlow
 
 - 2026-12-04：按用户确认，更名为 DevFlow（完整定位：Agentic Engineering Playbook），Skill ID 与包内根目录统一为 `devflow`；调用改为 `$devflow`。保留 vibe coding 等适用场景关键词。版本和验收状态不变。
