@@ -3,7 +3,7 @@
 ## v1.0 Preview · Git Commit 与 PR 写作规范
 
 - 2026-12-09：为减少 Agent 生成的标题、PR 正文和验证表述差异，在 Writing Guide 统一 Git commit 和 PR 的默认写法，补充产品规划、功能开发和缺陷修复示例，便于人工评审和追溯工程历史。
-- Workflow 和 Development Reference 引用同一写作规范，Plan 模板沿用项目 Workflow。修订限于文档，已有项目按原有升级流程决定是否采用。
+- Workflow 和 Development Reference 引用同一写作规范，Plan 模板沿用项目 Workflow。写作规范明确各类 PR 应关联的工程资产，以及合并状态、合并提交和合并后 CI 的记录位置。修订限于文档，已有项目按原有升级流程决定是否采用。
 
 ## v1.0 Preview · Incremental persistence patch
 

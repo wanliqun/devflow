@@ -77,12 +77,16 @@ PR 正文默认使用以下章节。Why、Changes、Verification 为基本内容
 
 | 章节 | 内容 |
 |---|---|
-| Why | 变更背景与目标 |
-| Changes | 实际变更、范围及相关工程文档链接 |
+| Why | 变更背景、待解决的问题、目标及必要的决策依据 |
+| Changes | 实际变更、交付范围，以及适用的 Requirements、Spec、Design、Plan 和 Decisions 等工程资产链接 |
 | Verification | 已执行的检查、实际结果、证据及未验证事项。写明未验证原因，并按需给出命令、日志或 CI 链接 |
-| Notes | 风险、限制、待人工确认项及后续事项 |
+| Notes | 风险、限制、兼容性影响、待确认事项及后续事项 |
 
-PR 只保留交付摘要和必要证据。通过链接指向相关 Spec、Design、Plan 或 Acceptance，避免复制全文。不得虚构测试、CI 或人工验收结果。
+PR 应链接本次变更所依据的实际工程资产。功能开发关联适用的 Spec、Design 和 Task。产品规划关联 Blueprint、Requirements 或 Decisions。缺陷修复关联问题记录及相关设计。不强制创建不存在或不适用的文档。
+
+PR 只保留交付摘要和必要证据。相关工程资产及 Acceptance 通过链接引用，避免复制全文。不得虚构测试、CI 或人工验收结果。
+
+合并状态、合并提交及合并后 CI 结果按[工程工作流](workflow.md#5-task-与-pr)记录到 Plan 或适用的交付记录中。PR 正文需要提及这些信息时，链接该记录。
 
 ### PR 示例
 
@@ -115,7 +119,7 @@ PR 只保留交付摘要和必要证据。通过链接指向相关 Spec、Design
 让用户保存筛选后的记录，供离线分析。
 
 ## Changes
-按 [Spec](docs/iterations/01-export/spec.md) 为列表增加 CSV 下载，复用当前筛选条件。
+按 [Spec](docs/iterations/01-export/spec.md) 为列表增加 CSV 下载，并按 [Design](docs/iterations/01-export/design.md) 复用当前筛选条件。对应 [Plan](docs/iterations/01-export/plan.md) 中的 T-01。
 
 ## Verification
 本地运行 `npm test -- export` 通过，覆盖筛选结果及空列表。CI 仍在运行，结果待复核。
@@ -130,7 +134,7 @@ PR 只保留交付摘要和必要证据。通过链接指向相关 Spec、Design
 字段含双引号时，导出的 CSV 解析失败。
 
 ## Changes
-修正 CSV 字段转义并补充回归用例，范围限于导出序列化。复现条件见 [Plan](docs/iterations/02-export-fix/plan.md)。
+修正 CSV 字段转义并补充回归用例，范围限于导出序列化。复现条件见 [Plan 中的问题记录](docs/iterations/02-export-fix/plan.md)。
 
 ## Verification
 本地运行 `npm test -- csv`，新增回归用例修复前失败、修复后通过。第三方表格应用兼容性未验证，因为本地没有该环境。
