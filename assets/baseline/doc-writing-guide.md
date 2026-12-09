@@ -38,6 +38,17 @@
 - **计划：**每个 Task 说清单一目标、范围、依赖和验证方式。不要把计划、已实现和已合并混为一谈。
 - **验收：**用实际证据支持结论。先列结果、阻塞和下一步，再链接详细命令、日志或测试。未经检查不得写通过。
 
+### Context Independence
+
+工程文档应通过自身内容和有效引用表达完整语义。读者应能在不查看原始聊天的情况下理解结论、依据和适用范围。将临时编号、指代和隐含前提换成明确的名称、内容或权威来源。保留理解和重新评估决定所需的信息，避免逐字复制聊天。
+
+Decisions 和 ADR 按决定的复杂度记录。
+
+- 重要决定写明背景、最终选择、选择理由、代价和适用范围。实际比较过多个方案时，保留实际候选方案和主要取舍。使用能说明内容的方案名称，避免用 A、B、C、D 等临时编号代替方案。已明确的重新评估条件一并记录。
+- 选择修订或组合方案时，写明最终方案的完整含义，以及相对原方案的重要变化。确认一组原则或约束时，写明实际内容或链接对应的权威来源。
+- 简单决定沿用轻量记录，写明决定、理由、适用范围及必要前提。一行记录或 Decisions 表格即可。
+- 原始信息缺失时，保留可核实的结论，明确标注缺失项或未知项。不得补造历史候选方案或选择理由。
+
 ## 4. 示例
 
 以下是虚构示例，仅说明写法，不是项目需求或测试记录。
@@ -68,3 +79,74 @@
 - 结论是否有实际证据？是否如实标注失败、未知和未验证项？
 
 自审不代替人类评审。复杂文档应让读者能先判断核心问题，再按需要审查技术细节。不要为了填满模板而制造内容，也不要为了篇幅短而删掉必要逻辑。
+
+## 7. Git Commit 与 PR
+
+Git commit 的主题行和 PR 标题默认采用 Conventional Commits 风格 `type(scope): imperative description`。`scope` 可省略，写作 `type: imperative description`。描述默认用简洁英文，以祈使动词开头，术语与项目一致。项目已有约定优先。
+
+PR 正文默认使用以下章节。Why、Changes、Verification 为基本内容，Notes 按需提供。详略与变更复杂度相匹配。
+
+| 章节 | 内容 |
+|---|---|
+| Why | 变更背景、待解决的问题、目标及必要的决策依据 |
+| Changes | 实际变更、交付范围，以及适用的 Requirements、Spec、Design、Plan 和 Decisions 等工程资产链接 |
+| Verification | 已执行的检查、实际结果、证据及未验证事项。写明未验证原因，并按需给出命令、日志或 CI 链接 |
+| Notes | 风险、限制、兼容性影响、待确认事项及后续事项 |
+
+PR 应按变更类型链接本次变更所依据的实际工程资产。功能开发关联适用的 Spec、Design 和 Task。产品规划关联 Blueprint、Requirements 或 Decisions。缺陷修复关联问题记录及相关设计。只链接实际存在且适用的记录，无需覆盖全部文档。不得为提供链接创建空文档或填写虚构链接。
+
+PR 只保留交付摘要和必要证据。相关工程资产及 Acceptance 通过链接引用，避免复制全文。不得虚构测试、CI 或人工验收结果。
+
+合并状态、合并提交及合并后 CI 结果按[工程工作流](workflow.md#5-task-与-pr)记录到 Plan 或适用的交付记录中。PR 正文需要提及这些信息时，链接该记录。
+
+### PR 示例
+
+以下场景、路径和结果仅用于示范。实际撰写时使用本次变更及核实过的证据。
+
+#### 产品规划
+
+标题 `docs(product): define initial export scope`
+
+```markdown
+## Why
+明确首版导出的交付范围，便于安排迭代。
+
+## Changes
+在 [Requirements](docs/requirements.md) 中补充首版 CSV 导出范围及排除项。
+
+## Verification
+`git diff --check` 通过，已核对需求与 Roadmap 的范围一致。本次只改文档，未运行应用测试。
+
+## Notes
+首版范围待产品负责人确认。
+```
+
+#### 功能开发
+
+标题 `feat(export): add CSV download`
+
+```markdown
+## Why
+让用户保存筛选后的记录，供离线分析。
+
+## Changes
+按 [Spec](docs/iterations/01-export/spec.md) 为列表增加 CSV 下载，并按 [Design](docs/iterations/01-export/design.md) 复用当前筛选条件。对应 [Plan](docs/iterations/01-export/plan.md) 中的 T-01。
+
+## Verification
+本地运行 `npm test -- export` 通过，覆盖筛选结果及空列表。CI 仍在运行，结果待复核。
+```
+
+#### 缺陷修复
+
+标题 `fix: escape quotes in CSV fields`
+
+```markdown
+## Why
+字段含双引号时，导出的 CSV 解析失败。
+
+## Changes
+修正 CSV 字段转义并补充回归用例，范围限于导出序列化。复现条件见 [Plan 中的问题记录](docs/iterations/02-export-fix/plan.md)。
+
+## Verification
+本地运行 `npm test -- csv`，新增回归用例修复前失败、修复后通过。第三方表格应用兼容性未验证，因为本地没有该环境。
+```
