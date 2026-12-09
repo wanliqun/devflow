@@ -1,9 +1,10 @@
 # Change log
 
-## v1.0 Preview · Git Commit 与 PR 写作规范
+## v1.0 Preview · Git Commit、PR 与决策写作规范
 
 - 2026-12-09：为减少 Agent 生成的标题、PR 正文和验证表述差异，在 Writing Guide 统一 Git commit 和 PR 的默认写法，补充产品规划、功能开发和缺陷修复示例，便于人工评审和追溯工程历史。
 - Workflow 和 Development Reference 引用同一写作规范，Plan 模板沿用项目 Workflow。写作规范明确各类 PR 应关联的工程资产，以及合并状态、合并提交和合并后 CI 的记录位置。修订限于文档，已有项目按原有升级流程决定是否采用。
+- 实际项目中的方案简称和聊天指代让决策难以独立理解。Writing Guide 增加 Context Independence，明确多方案、修订或组合方案、成组约束、简单决定和历史资料缺失的记录方式。Workflow、Decisions 模板和 Planning Reference 引用同一原则。
 
 ## v1.0 Preview · Incremental persistence patch
 
