@@ -68,3 +68,70 @@
 - 结论是否有实际证据？是否如实标注失败、未知和未验证项？
 
 自审不代替人类评审。复杂文档应让读者能先判断核心问题，再按需要审查技术细节。不要为了填满模板而制造内容，也不要为了篇幅短而删掉必要逻辑。
+
+## 7. Git Commit 与 PR
+
+Git commit 的主题行和 PR 标题默认采用 Conventional Commits 风格 `type(scope): imperative description`。`scope` 可省略，写作 `type: imperative description`。描述默认用简洁英文，以祈使动词开头，术语与项目一致。项目已有约定优先。
+
+PR 正文默认使用以下章节。Why、Changes、Verification 为基本内容，Notes 按需提供。详略与变更复杂度相匹配。
+
+| 章节 | 内容 |
+|---|---|
+| Why | 变更背景与目标 |
+| Changes | 实际变更、范围及相关工程文档链接 |
+| Verification | 已执行的检查、实际结果、证据及未验证事项。写明未验证原因，并按需给出命令、日志或 CI 链接 |
+| Notes | 风险、限制、待人工确认项及后续事项 |
+
+PR 只保留交付摘要和必要证据。通过链接指向相关 Spec、Design、Plan 或 Acceptance，避免复制全文。不得虚构测试、CI 或人工验收结果。
+
+### PR 示例
+
+以下场景、路径和结果仅用于示范。实际撰写时使用本次变更及核实过的证据。
+
+#### 产品规划
+
+标题 `docs(product): define initial export scope`
+
+```markdown
+## Why
+明确首版导出的交付范围，便于安排迭代。
+
+## Changes
+在 [Requirements](docs/requirements.md) 中补充首版 CSV 导出范围及排除项。
+
+## Verification
+`git diff --check` 通过，已核对需求与 Roadmap 的范围一致。本次只改文档，未运行应用测试。
+
+## Notes
+首版范围待产品负责人确认。
+```
+
+#### 功能开发
+
+标题 `feat(export): add CSV download`
+
+```markdown
+## Why
+让用户保存筛选后的记录，供离线分析。
+
+## Changes
+按 [Spec](docs/iterations/01-export/spec.md) 为列表增加 CSV 下载，复用当前筛选条件。
+
+## Verification
+本地运行 `npm test -- export` 通过，覆盖筛选结果及空列表。CI 仍在运行，结果待复核。
+```
+
+#### 缺陷修复
+
+标题 `fix: escape quotes in CSV fields`
+
+```markdown
+## Why
+字段含双引号时，导出的 CSV 解析失败。
+
+## Changes
+修正 CSV 字段转义并补充回归用例，范围限于导出序列化。复现条件见 [Plan](docs/iterations/02-export-fix/plan.md)。
+
+## Verification
+本地运行 `npm test -- csv`，新增回归用例修复前失败、修复后通过。第三方表格应用兼容性未验证，因为本地没有该环境。
+```
